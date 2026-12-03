@@ -25,7 +25,9 @@ PriceSaverBot/1.0 (+https://pricesaver.github.io/bot/)
 
 ## How often
 - Each saved product is checked **at most about twice a day**, plus once when a user pastes a new link.
-- Requests to one shop are spaced at least **5 seconds** apart, and results are cached.
+- Requests to one shop are spaced at least **5 seconds** apart. The one exception: right after reading a shop's robots.txt, the first product page follows after 1 second.
+- If a shop's robots.txt sets a **Crawl-delay** for PriceSaverBot or `*` longer than 5 seconds, product pages are spaced by that delay (up to 60 seconds), including the first page after robots.txt. If the delay is longer than 60 seconds, our bot doesn't fetch that shop's pages.
+- robots.txt is cached for up to 24 hours, and page results are cached.
 
 ## Rules it follows
 - It respects **robots.txt**. Pages that robots.txt disallows are not fetched by our bot.
